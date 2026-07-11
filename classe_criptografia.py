@@ -15,3 +15,18 @@ class Credencial:
         
         else:
             raise ValueError("Senha precisa conter pelo menos 8 caracteres.")
+
+    def validar_senha(self, valor):
+        if self.__hash is None:
+            raise ValueError("Senha não definida.")
+
+        else:
+            if self.__hash == sha256(valor.encode('utf-8')).hexdigest():
+                
+                print("Senha válida!")
+                return True
+            
+            else:
+
+                print("Senha inválida!")
+                return False
