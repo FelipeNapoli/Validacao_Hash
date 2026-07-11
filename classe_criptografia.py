@@ -24,9 +24,9 @@ class Credencial:
             if self.__hash == sha256(valor.encode('utf-8')).hexdigest():
                 
                 print("Senha válida!")
-                return True
+                return f"True"            
             
             else:
 
                 print("Senha inválida!")
-                return False
+                return f"False"
